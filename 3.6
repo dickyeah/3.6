@@ -1,0 +1,47 @@
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# --- Konstanta Sistem (Problem 3.6) ---
+omega_n = 20.0 # rad/s
+omega = 30.0 # rad/s
+delta_st = 0.1
+
+# Hitung amplitudo respons steady-state (X_p)
+X_p = delta_st / (1 - (omega/omega_n)**2) # X_p = 0.08
+
+# Define the time array from 0.1 to 5 with a step of 0.1
+t = np.arange(0.1, 5.1, 0.1)
+
+# Partikular (Steady-state) response: X_p * cos(omega * t)
+x_p = X_p * np.cos(omega * t) # x_p = 0.08 * cos(30t)
+
+# Case 3.6 a: x0 = 0.1 m, xdot0 = 0 m/s (A1 = 0.02, A2 = 0)
+A1_a = 0.02 - X_p
+A2_a = 0.0
+x_a = A1_a * np.cos(omega_n * t) + A2_a * np.sin(omega_n * t) + x_p
+
+# Case 3.6 b: x0 = 0 m, xdot0 = 10 m/s (A1 = -0.08, A2 = 0.5)
+A1_b = -0.08 - X_p
+A2_b = 0.5
+x_b = A1_b * np.cos(omega_n * t) + A2_b * np.sin(omega_n * t) + x_p
+
+# Case 3.6 c: x0 = 0.1 m, xdot0 = 10 m/s (A1 = 0.02, A2 = 0.5)
+A1_c = 0.02 - X_p
+A2_c = 0.5
+x_c = A1_c * np.cos(omega_n * t) + A2_c * np.sin(omega_n * t) + x_p
+
+# Plotting the results
+plt.figure(figsize=(12, 6))
+plt.plot(t, x_a, label='3.6 a: $x_0=0.1, \\dot{x}_0=0$')
+plt.plot(t, x_b, label='3.6 b: $x_0=0, \\dot{x}_0=10$')
+plt.plot(t, x_c, label='3.6 c: $x_0=0.1, \\dot{x}_0=10$')
+
+plt.title('Respon Total Sistem Pegas-Massa ($\omega_n=20$ rad/s, $\omega=30$ rad/s)')
+plt.xlabel('Waktu $t$ (s)')
+plt.ylabel('Perpindahan $x(t)$ (m)')
+plt.grid(True, linestyle='--')
+plt.legend(loc='upper right')
+plt.tight_layout()
+
+plt.show() # Tampilkan plot
